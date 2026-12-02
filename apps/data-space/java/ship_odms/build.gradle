@@ -45,7 +45,6 @@ tasks.named('test') {
 // 원본 위치는 -PopenapiSrc=<경로> 로 주거나(컨테이너 빌드), 저장소 안에서 빌드하면 상대 경로에서 찾는다.
 def openapiSrc = file(project.findProperty('openapiSrc') ?: "${projectDir}/../../../../shared/standard-model/openapi.yaml")
 if (openapiSrc.exists()) {
-	sourceSets.main.resources.exclude 'openapi.yaml'   // 앱 안의 옛 사본은 쓰지 않는다
 	tasks.named('processResources') {
 		inputs.file(openapiSrc)
 		from(openapiSrc.parentFile) {
@@ -54,5 +53,5 @@ if (openapiSrc.exists()) {
 		}
 	}
 } else {
-	logger.warn("표준 모델 명세 원본을 찾지 못해 앱 안의 사본(src/main/resources/openapi.yaml)을 쓴다: ${openapiSrc}")
+	logger.warn("표준 모델 명세 원본을 찾지 못했다. 앱 안에는 사본을 두지 않으므로 /openapi.yaml 과 명세 보기 화면이 동작하지 않는다: ${openapiSrc}")
 }
