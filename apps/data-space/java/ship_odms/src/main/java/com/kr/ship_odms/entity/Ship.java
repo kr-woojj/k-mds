@@ -22,4 +22,5 @@ public class Ship {
     private String mmsi;
     private String callSign;
     private String registryPort;
+    private Double shipMaximumDeadweight;  // IMO0394 Ship maximum deadweight (표준 모델 1.3.0, 2026-11-30 추가)
 }

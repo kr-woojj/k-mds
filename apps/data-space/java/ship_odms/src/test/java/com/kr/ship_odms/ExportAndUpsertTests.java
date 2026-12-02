@@ -41,6 +41,7 @@ class ExportAndUpsertTests {
         r.setReportDatetime("2026-01-01T00:00:00Z");
         r.setEventType("EV16");
         r.setVoyageLegRemarks(remarks);
+        r.setShipActualDeadweightTonnage(54321.5);
         FuelConsumption fc = new FuelConsumption();
         fc.setFuelTypeTradeName("HFO");
         r.setFuelConsumption(new java.util.ArrayList<>(List.of(fc)));
@@ -53,6 +54,7 @@ class ExportAndUpsertTests {
         Ship ship = new Ship();
         ship.setImoNumber("00000009");
         ship.setShipName("TEST, \"SHIP\"");
+        ship.setShipMaximumDeadweight(81200.0);
         ship = ships.save(ship);
         Voyage v = new Voyage();
         v.setShip(ship);
@@ -71,10 +73,12 @@ class ExportAndUpsertTests {
 
         Map<String, Object> json = (Map<String, Object>) export.export(ship.getId(), "json").getBody();
         Map<String, Object> s = (Map<String, Object>) json.get("ship");
+        assertEquals(81200.0, ((Number) s.get("shipMaximumDeadweight")).doubleValue(), 1e-9);
         Map<String, Object> voyage = ((List<Map<String, Object>>) s.get("voyages")).get(0);
         List<Map<String, Object>> rs = (List<Map<String, Object>>) voyage.get("performanceReports");
         assertEquals(1, rs.size());
         assertEquals("=second", rs.get(0).get("voyageLegRemarks"));
+        assertEquals(54321.5, ((Number) rs.get(0).get("shipActualDeadweightTonnage")).doubleValue(), 1e-9);
         assertEquals(1, ((List<?>) rs.get(0).get("fuelConsumption")).size());
         assertEquals(1, ((List<?>) voyage.get("portCalls")).size());
 

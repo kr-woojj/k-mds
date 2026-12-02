@@ -18,6 +18,7 @@ namespace ship_odms.Models
         public string? Mmsi { get; set; } = null;
         public string? CallSign { get; set; } = null;
         public string? RegistryPort { get; set; } = null;
+        public double? ShipMaximumDeadweight { get; set; } = null; // IMO0394 (표준 모델 1.3.0)
     }
 
     public class YearPerformanceReport
@@ -275,6 +276,7 @@ namespace ship_odms.Models
         public double? CourseOverGround { get; set; }
         public double? ShipTrueHeading { get; set; }
         public string? VoyageLegRemarks { get; set; } // IMO0606 (표준 모델 1.1.0)
+        public double? ShipActualDeadweightTonnage { get; set; } // IMO0376 (표준 모델 1.2.0)
         public List<WeatherDetails>? WeatherDetails { get; set; } = null;
         public List<CargoOnboard>? CargoOnboard { get; set; } = null;
         public List<ElectricConsumption>? ElectricConsumption { get; set; } = null;
