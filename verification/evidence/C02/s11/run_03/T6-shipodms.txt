@@ -1,0 +1,7 @@
+$ uv run --project D:\kr-dev\k-mds\apps\kr-ghg-ai-agent --with pyyaml python D:\kr-dev\k-mds\verification\adapters\imo_to_shipodms.py D:\kr-dev\k-mds\verification\evidence\C02\s11\run_03\agent-evidence D:\kr-dev\k-mds\verification\evidence\C02\s11\run_03\shipodms --base http://localhost:8088
+plan: ship 00000009 voyage 1 port_calls 2 reports 12 → D:\kr-dev\k-mds\verification\evidence\C02\s11\run_03\shipodms\shipodms-plan.json
+delivered: ship id 1, voyage id 1, port_calls 2, reports 12, http errors 0
+
+[stderr]
+
+exit=0

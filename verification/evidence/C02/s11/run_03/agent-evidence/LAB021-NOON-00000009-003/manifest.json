@@ -1,0 +1,43 @@
+{
+  "code_commit": "5b2600c6b7ca9f2662f418ac6fdbc4cabd53ab20",
+  "completed_at": "2026-11-30T07:24:25.891642+00:00",
+  "correlation_id": "LAB021-NOON-00000009-003",
+  "created_at": "2026-11-30T07:24:25.255009+00:00",
+  "dirty_worktree": true,
+  "file_hashes": {
+    "agent-trace.json": "0597fb05914714bba6a406f287ccc647b2bfe55136f400eba907f2699ecf2879",
+    "delivery-result.json": "50181872d265b00723fe86e2c8305b64edaa613061e69ab01dd914efed42f72d",
+    "governance-context.json": "dc23d3bf5f629dca30783dcea9df6eccf5dc37fa3347c0e24a93c8014b8d14c7",
+    "ingress-result.json": "68ca156acb2dc7e16bc1ab6fb8beda6c148dfae9365e1c902bf6e28d688f6ef7",
+    "kr-gears-output.json": "7afa14655dc58d8276c8ea9d7edd165e3d6a7bdc54d9cde6b43575a5e536d51d",
+    "llm-calls.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "mapping-result.json": "273ef74a1069f0f3f8c914bb0afc4f8ebe6760d94b33d50953fe1fbd2eabf7e5",
+    "mcp-calls.json": "ccac1e7eaca2d17b6a7f3ca001e230964a81987874891b2cf1ee520ed392bf5a",
+    "normalized-input.json": "96b9604cef5bc835084906d7700b88f4dd9c0ca0b2a3857e72f8a397517a2db5",
+    "pre-normalization.json": "e9bfacdd2a75ee8f240e93ae5588872b75f507be5d1b3367cd48312a1f160546",
+    "profile-result.json": "11cf9243a4ca1017978c4495f31fc669a5547440ccbc0147054014e08529995e",
+    "raw-input.json": "3bcadbf46421580748c508c44ed8672e89c6f74eab58665079c781804c88c468",
+    "raw-input.sha256": "aa92ed18770884611e032716ca1fd0dc8f0e13acc451cfa8f4704e0b7462094b",
+    "skill-calls.json": "9a9d11f339667163a698e3063a735b6eca3a77d4df210c39b5cd447570c3e271",
+    "summary.md": "c739cc7fd2afd931b0c5aebb470991b06e8a391534d5246a8ac96b7357493018",
+    "validation-result.json": "57d06fd5094704d1f85a78a40c6f6148a87ca72b6bde6b96833c6acfb74264c2"
+  },
+  "final_status": "REVIEW_REQUIRED",
+  "governance_flags": {
+    "actual_normalization_eligible": false,
+    "candidate_mapping_eligible": true,
+    "executable_mapping_eligible": false,
+    "kr_gears_actual_delivery_allowed": false,
+    "requiredness_profile_approved": false
+  },
+  "kr_gears_contract_status": "PROVISIONAL",
+  "llm_model": "mock-structured",
+  "llm_provider": "mock",
+  "mcp_real_or_mock": "off",
+  "reference_model_version": "FAL50",
+  "run_id": "run-7fe95883",
+  "skill_real_or_mock": "real",
+  "source_type": "synthetic_fixture",
+  "synthetic_data": true,
+  "validator_version": "0.1.0"
+}

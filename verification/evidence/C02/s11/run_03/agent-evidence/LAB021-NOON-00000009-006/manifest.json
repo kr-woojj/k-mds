@@ -1,0 +1,41 @@
+{
+  "code_commit": "5b2600c6b7ca9f2662f418ac6fdbc4cabd53ab20",
+  "completed_at": "2026-11-30T07:24:27.691525+00:00",
+  "correlation_id": "LAB021-NOON-00000009-006",
+  "created_at": "2026-11-30T07:24:27.108587+00:00",
+  "dirty_worktree": true,
+  "file_hashes": {
+    "agent-trace.json": "b163f17281cdc87895cb7ec1f3c714cccfb9ae502cad093ca0aeec42210ee5d8",
+    "governance-context.json": "dc23d3bf5f629dca30783dcea9df6eccf5dc37fa3347c0e24a93c8014b8d14c7",
+    "ingress-result.json": "febdacb0f4a453e6562273cd35931115b56cbeb31cf0c32df486360f2c286188",
+    "llm-calls.json": "9e4625c2f027ca951560b06524fd8374653e98c5788b20c706fc8822c7239b6f",
+    "mapping-result.json": "3b272c055aca444adffb3ee1ad26adf553dcff0f1345e4b3195b42fb5c0f41ba",
+    "mcp-calls.json": "ccac1e7eaca2d17b6a7f3ca001e230964a81987874891b2cf1ee520ed392bf5a",
+    "normalized-input.json": "da311eb93f2d2bf20b7be11b7afdb30ed7ef95b3b3aa520426607fde8299edf5",
+    "pre-normalization.json": "9baee6a5d0993dafb8de3c16d59aa0961a7b2e9abf2bc8884d48d7f00e820d8e",
+    "profile-result.json": "565878996436f958e1ac190b0b05559a8a975daa3b796cd839500a2f68217c61",
+    "raw-input.json": "5a97ec0a629e9fc1f4be2c9df861d169203bc1ec219a98ce3eb3bbc3451ce281",
+    "raw-input.sha256": "964b11c377b9ad31700e77b252123762490f76728090706972496ff98ad98074",
+    "skill-calls.json": "58c3df7e4c75fafaa5c2c85caa7fbb8e4a98b8ab1601cf21f7bba68f92ba882c",
+    "summary.md": "b27977ef30fccca253b3a0542aae17a1dd566fbf5fc043ff813ea7a45057529c",
+    "validation-result.json": "1170adf858d4ea8603f839d3868ade4b87f0f88a881d7c95d1d2346a0ff52a1d"
+  },
+  "final_status": "REVIEW_REQUIRED",
+  "governance_flags": {
+    "actual_normalization_eligible": false,
+    "candidate_mapping_eligible": true,
+    "executable_mapping_eligible": false,
+    "kr_gears_actual_delivery_allowed": false,
+    "requiredness_profile_approved": false
+  },
+  "kr_gears_contract_status": "NOT_TRANSFORMED",
+  "llm_model": "mock-structured",
+  "llm_provider": "mock",
+  "mcp_real_or_mock": "off",
+  "reference_model_version": "FAL50",
+  "run_id": "run-20147087",
+  "skill_real_or_mock": "real",
+  "source_type": "synthetic_fixture",
+  "synthetic_data": true,
+  "validator_version": "0.1.0"
+}

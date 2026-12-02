@@ -1,0 +1,254 @@
+[
+  {
+    "called_at": "2026-11-30T07:24:23.965861+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.7,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:23.973933+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.04,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:23.982831+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.78,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:23.982831+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.64,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:23.990551+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.92,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:23.996603+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.83,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:23.999577+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.73,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.007262+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.68,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.007995+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.71,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.015633+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.63,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.015633+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.15,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.025866+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.51,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.032267+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.86,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.032267+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.84,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.040517+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.85,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.047133+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.67,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.049044+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.14,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.049044+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.49,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.057376+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.43,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.065714+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 19.49,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "list_candidates"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.083375+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.33,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.090597+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.46,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.090597+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.24,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.100677+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.63,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.105129+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.74,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.107263+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 4.43,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.107263+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 6.1,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  },
+  {
+    "called_at": "2026-11-30T07:24:24.123950+00:00",
+    "correlation_id": "LAB021-NOON-00000009-001",
+    "error_code": null,
+    "latency_ms": 5.9,
+    "ok": true,
+    "real_call": true,
+    "tool_name": "validate_mapping"
+  }
+]
