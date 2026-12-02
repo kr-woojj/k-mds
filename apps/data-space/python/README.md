@@ -1,4 +1,7 @@
 
+
+> **표준 모델 판 안내 (2026-11-30)**: 이 구현은 2차년도 API 명세 기준의 참고 구현이다. 표준 모델 1.1.0~1.3.0의 변경(내보내기, 재전송 시 교체, `voyage_leg_remarks`, `ship_actual_deadweight_tonnage`, `ship_maximum_deadweight`, 연간 보고의 `report_year`)은 반영되어 있지 않다. 실증과 TTA 시험에 쓰는 구현은 `../java/`(API 서버)와 `../dotnet/`(포털)이다. 현행 명세는 `shared/standard-model/openapi.yaml`.
+
 # Ship-ODMS FastAPI Backend
 
 IMO Compendium 기반 선박 운항 데이터 관리 시스템(Ship-ODMS) 백엔드입니다. PRD/ERD/OpenAPI 명세에 따라 설계되었으며, FastAPI와 SQLite를 사용합니다.

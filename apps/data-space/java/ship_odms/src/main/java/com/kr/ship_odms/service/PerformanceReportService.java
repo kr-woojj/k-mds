@@ -106,6 +106,7 @@ public class PerformanceReportService {
                 r.getCourseOverGround(),
                 r.getShipTrueHeading(),
                 r.getVoyageLegRemarks(),
+                r.getShipActualDeadweightTonnage(),
                 // 하위 데이터 리스트 추가
                 getWeatherDetailsByReportId(r.getId()),
                 getCargoOnboardByReportId(r.getId()),

@@ -2,7 +2,7 @@
 
 1) 선박 조회·연간 GHG 집계: Ship-ODMS 에 저장된 PerformanceReport 를 IMO 번호로 조회해 연간 연료·CO2·거리·GFI(TtW)를 집계하고,
    요청 시 YearPerformanceReport(totalGfiAnnually) 로 입력한다. Ship-ODMS 모델에는 CII 필드가 없고(연차보고 = totalGfiAnnually 뿐),
-   Ship 에 DWT/용량 필드도 없어 CII 는 사용자가 capacity_dwt 를 줄 때만 참고값으로 계산한다.
+   CII 참고값의 용량은 capacity_dwt 인자 또는 Ship.shipMaximumDeadweight(IMO0394, 표준 모델 1.3.0)에서 얻는다. 둘 다 없으면 계산하지 않는다.
 2) 매핑 증적 대시보드: run_NN 의 agent-evidence(mapping-result·pre-normalization)와 consistency-report 를 집계해 시각화 데이터를 만든다.
 
 표준 근거: CF·LCV 는 data/raw/MEPC/MEPC.308(73).pdf Annex 5 (2018 EEDI 계산 지침) 표(5쪽)에서 인용. 그 외 조항은 인용하지 않는다.
@@ -17,19 +17,30 @@ from pathlib import Path
 
 import httpx
 
-# MEPC.308(73) Annex 5, 5쪽 표 — (LCV kJ/kg, CF t-CO2/t-fuel). 확인된 행만 수록(LNG·메탄올 등은 표 뒷부분 미추출 → 미확인).
+# MEPC.308(73) Annex 5 의 표(5~6쪽) — (LCV kJ/kg, CF t-CO2/t-fuel). 같은 CF 가 MEPC.346(78) 부록 '5 Emission factor' 표에도 있다.
 CF_TABLE = {
     "Diesel/Gas Oil": (42_700, 3.206),
     "Light Fuel Oil": (41_200, 3.151),
     "Heavy Fuel Oil": (40_200, 3.114),
     "LPG (Propane)": (46_300, 3.000),
     "LPG (Butane)": (45_700, 3.030),
+    "LNG": (48_000, 2.750),        # 6쪽. 2026-11-30 추가(연구책임자 결정)
+    "Methanol": (19_900, 1.375),   # 6쪽
+    "Ethanol": (26_800, 1.913),    # 6쪽
 }
-CF_SOURCE = "MEPC.308(73) Annex 5 (2018 Guidelines on the method of calculation of the attained EEDI), 표 p.5 — data/raw/MEPC/MEPC.308(73).pdf"
-# FAL50 'Fuel type' 코드 → 표의 연료 구분. 가정(사람 확인 필요): VLSFO/ULSFO 는 잔류유(ISO 8217 RME~RMK)로 취급.
-FAL50_TO_CF = {"HFO": "Heavy Fuel Oil", "VLSFO2020": "Heavy Fuel Oil", "ULSFO2020": "Heavy Fuel Oil", "LFO": "Light Fuel Oil",
-               "MDO": "Diesel/Gas Oil", "MGO": "Diesel/Gas Oil", "ULSMGO2020": "Diesel/Gas Oil", "LPGP": "LPG (Propane)", "LPGB": "LPG (Butane)"}
-ASSUMPTIONS = ["VLSFO2020/ULSFO2020 → Heavy Fuel Oil 행(CF 3.114) 적용 — 잔류유 가정, 사람 확인 필요",
+CF_SOURCE = "MEPC.308(73) Annex 5 (2018 Guidelines on the method of calculation of the attained EEDI), 표 p.5~6 — data/raw/MEPC/MEPC.308(73).pdf"
+# FAL50 'Fuel type' 코드 → 표의 연료 구분. 대응은 FAL50 코드 목록의 이름을 따른다(apps/kr-ghg-ai-agent/var/reference/code_lists.json).
+#   VLSFO2020 = "HFO w/ a sulphur content between 0.1% and 0.5%", ULSFO2020 = "HFO w/ ... 0.1% or below" → Heavy Fuel Oil (연구책임자 결정 2026-11-30)
+#   VLSLFO2020 / ULSLFO2020 / LSLFO 는 이름이 LFO 계열 → Light Fuel Oil. LSHFO → Heavy Fuel Oil. LSMGO / ULSMDO2020 / ULSMGO2020 → Diesel/Gas Oil.
+#   LNGBO(연료로 쓴 LNG 화물 증발가스) → LNG.
+# 대응하지 않는 코드(계산에서 빼고 unknown_fuel_codes 로 알린다): VLSFO(HFO·LFO 구분 없는 이름), LPG(프로판·부탄 구분 없음), LBG, Ethane, LNGN2(연료가 아닌 질소 공제분), Other.
+# BDN 의 ISO 8217 등급(IMO0665)은 보지 않는다.
+FAL50_TO_CF = {"HFO": "Heavy Fuel Oil", "LSHFO": "Heavy Fuel Oil", "VLSFO2020": "Heavy Fuel Oil", "ULSFO2020": "Heavy Fuel Oil",
+               "LFO": "Light Fuel Oil", "LSLFO": "Light Fuel Oil", "VLSLFO2020": "Light Fuel Oil", "ULSLFO2020": "Light Fuel Oil",
+               "MDO": "Diesel/Gas Oil", "MGO": "Diesel/Gas Oil", "LSMGO": "Diesel/Gas Oil", "ULSMDO2020": "Diesel/Gas Oil", "ULSMGO2020": "Diesel/Gas Oil",
+               "LPGP": "LPG (Propane)", "LPGB": "LPG (Butane)", "LNG": "LNG", "LNGBO": "LNG", "Methanol": "Methanol", "Ethanol": "Ethanol"}
+ASSUMPTIONS = ["VLSFO2020/ULSFO2020 → Heavy Fuel Oil 행(CF 3.114) 적용 — FAL50 코드 이름이 HFO 계열(연구책임자 결정 2026-11-30). 연료 등급(ISO 8217)에 따른 구분은 하지 않음",
+               "CF 는 CO2 만 계산 — LNG 의 미연소 메탄(메탄 슬립), CH4·N2O 는 포함하지 않음",
                "연료 소비량은 FocFuelType 의 장비별 값(ME/AE/Boiler/기타) 합 = 보고 기간 소비량(t)으로 취급",
                "동일 (voyageId, reportDatetime, eventType) 보고는 반복 전송 중복으로 보고 1건만 집계",
                "GFI 는 TtW(연료 연소분) 만 — WtW 계수(LCA 지침)는 근거 자료 미배치로 미적용"]
@@ -69,6 +80,10 @@ def annual_ghg(base: str, imo: str, capacity_dwt: float | None = None, write: bo
     ship = find_ship(base, imo)
     if not ship:
         return {"ok": False, "imo": imo, "message": f"GHG Verifier 에 IMO {imo} 선박이 없다."}
+    # 용량: 인자로 받은 값이 우선이고, 없으면 선박에 저장된 최대 재화중량(IMO0394, 표준 모델 1.3.0)을 쓴다.
+    capacity_source = "argument" if capacity_dwt else None
+    if not capacity_dwt and isinstance(ship.get("shipMaximumDeadweight"), (int, float)) and ship["shipMaximumDeadweight"] > 0:
+        capacity_dwt = float(ship["shipMaximumDeadweight"]); capacity_source = "Ship.shipMaximumDeadweight (IMO0394)"
     seen: set = set(); used: list[dict] = []; dup = 0
     for v in _get(base, f"/ships/{ship['id']}/voyages"):
         for r in _get(base, f"/voyages/{v['id']}/performance-reports"):
@@ -103,6 +118,7 @@ def annual_ghg(base: str, imo: str, capacity_dwt: float | None = None, write: bo
            "totals": {"fuel_t": round(sum(fuel_t.values()), 3), "co2_t": round(co2_t, 3), "energy_mj": round(energy_mj, 1), "distance_nm": round(distance_nm, 1)},
            "gfi_ttw_gco2_per_mj": round(gfi_ttw, 3) if gfi_ttw else None,
            "cii_attained_g_per_t_nm": round(cii, 4) if cii else None,
+           "capacity_dwt": capacity_dwt, "capacity_source": capacity_source,
            "cii_note": None if cii else "CII 미산출 — 선박 용량(DWT) 없음(Provider grossTonnage=-9999, GHG Verifier 에 용량 필드 없음). capacity_dwt 를 주면 참고값 계산.",
            "cf_source": CF_SOURCE, "assumptions": ASSUMPTIONS, "written": None}
     if write and gfi_ttw:

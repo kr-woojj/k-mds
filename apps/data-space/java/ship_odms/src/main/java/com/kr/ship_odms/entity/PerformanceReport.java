@@ -45,6 +45,7 @@ public class PerformanceReport {
     private Double courseOverGround;
     private Double shipTrueHeading;
     private String voyageLegRemarks;  // IMO0606 Voyage leg remarks (2026-11-17 추가)
+    private Double shipActualDeadweightTonnage;  // IMO0376 Ship actual deadweight tonnage (표준 모델 1.2.0, 2026-11-30 추가)
 
     @OneToMany(mappedBy = "report", cascade = CascadeType.ALL, orphanRemoval = true)
     private java.util.List<WeatherDetails> weatherDetails;

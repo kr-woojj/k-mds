@@ -1,0 +1,22 @@
+[
+  {
+    "called_at": "2026-11-30T07:24:23.557215+00:00",
+    "candidate_count": -1,
+    "correlation_id": "LAB021-NOON-00000009-000",
+    "error": null,
+    "latency_ms": 0.03,
+    "model": "mock-structured",
+    "ok": true,
+    "provider": "mock",
+    "real_call": false,
+    "redacted_input": {
+      "declared_type": "boolean",
+      "declared_unit": null,
+      "description": null,
+      "field_name": "isEuPort",
+      "reference_candidate_count": 5,
+      "report_context": "EVENT_REPORT"
+    },
+    "token_usage": null
+  }
+]

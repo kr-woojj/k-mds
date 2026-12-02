@@ -30,7 +30,8 @@ public class ShipController {
                 s.getFlagState(),
                 s.getMmsi(),
                 s.getCallSign(),
-                s.getRegistryPort()
+                s.getRegistryPort(),
+                s.getShipMaximumDeadweight()
             ))
             .toList();
     }
@@ -54,7 +55,8 @@ public class ShipController {
                 s.getFlagState(),
                 s.getMmsi(),
                 s.getCallSign(),
-                s.getRegistryPort()
+                s.getRegistryPort(),
+                s.getShipMaximumDeadweight()
             )))
             .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }

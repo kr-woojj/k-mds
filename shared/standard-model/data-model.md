@@ -13,6 +13,7 @@ erDiagram
         string mmsi "IMO0326: Ship MMSI number"
         string call_sign "IMO0136: Ship call sign"
         string registry_port "IMO0147: Ship registry port, coded"
+        float ship_maximum_deadweight "IMO0394: Ship maximum deadweight"
     }
 
     %% =========================================================
@@ -92,6 +93,7 @@ erDiagram
         float course_over_ground "IMO0332: Course over ground"
         float ship_true_heading "IMO0620: Ship true heading"
         string voyage_leg_remarks "IMO0606: Voyage leg remarks"
+        float ship_actual_deadweight_tonnage "IMO0376: Ship actual deadweight tonnage"
     }
 
     %% =========================================================

@@ -7,7 +7,9 @@
 
 | 경로 | 내용 | 수정 |
 | --- | --- | --- |
-| `docs/` | 과제 수행 결과 문서 전체(공고, RFP, 계획서, 연차보고서, 산출물) | 제출본은 읽기 전용 |
+| `docs/` | 과제 문서. 아래 두 폴더는 git에 올리지 않는다(`.gitignore`의 `docs/(RS-*/`) | 아래 참조 |
+| `docs/(RS-…) <과제명>/` | 과제 수행 전체 자료(공고·RFP, 계획서, 협약, 연차별 회의·연차보고서·발표자료, 참고자료). 참여기관 제출서류에 개인정보가 있다 | 읽기 전용 |
+| `docs/(RS-…) 한국선급 결과보고/` | KR 결과물(1·2차년도 보고서, 3차년도 개발보고서 작업 폴더) | 제출본(1·2차년도)은 읽기 전용, 3차년도 작업 폴더는 가능 |
 | `docs/agent/pm-agent-design.md` | 사업관리 AI Agent 프롬프트 설계서(사람이 읽는 설계 기록) | 가능 |
 | `pm/` | 사업관리: `PROJECT_FACTS.md`, `kpi/`, `budget/`, `decisions.md`, `meetings/`, `drafts/`, `evidence/` | 가능 |
 | `ontology/`, `schemas/`, `data/`, `src/k_mds/`, `scripts/`, `tests/` | IMO Compendium 온톨로지와 k-mds 패키지(빌드: `uv run python scripts/dev.py build`). 세부 규칙은 `.claude/rules/k-mds-core.md` | 가능. `*/generated/`는 직접 수정 금지 |

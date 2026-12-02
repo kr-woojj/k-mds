@@ -32,3 +32,26 @@
 - 연차보고의 보고 연도: FAL50 registry 에 보고 연도·보고 기간을 나타내는 데이터 요소 없음(명칭·정의 year/period/calendar 검색) → `YearPerformanceReport.report_year` 를 K-MDS 확장 필드로 추가(`x-scope: extension`, IMO 번호 없음). 연도는 보고시각(UTC) 기준으로 나눈다.
 - 파고·너울 저장형 결정(2026-11-17, 사용자): IMO Compendium 기준 우선 — 정수 `n..2` 유지, DB 변경 없음.
 - Ship-ODMS 전달 경로에 대상이 없는 요소 19종: IMO0064, IMO0066, IMO0084, IMO0085, IMO0109, IMO0112, IMO0139, IMO0143, IMO0148, IMO0172, IMO0452, IMO0540, IMO0543, IMO0580, IMO0606, IMO0656, IMO0666, IMO0667, IMO0766 (run 의 no_target_elements). 이 중 IMO0656·0666·0667 은 openapi.yaml 의 FuelConsumption 에 필드가 있으나 전달 어댑터가 벙커 구조를 채우지 않아 미전달, IMO0606 은 openapi.yaml 에 필드 없음.
+
+## 데이터 그룹 수 정리 (2026-11-30, 연구책임자 결정)
+
+- 2차년도 개발서 302조는 7개 그룹으로 적었으나 310조와 표 21에 Emissions 그룹이 따로 있다. 3차년도 개발서에서 8개 그룹(Ship, Voyage, Weather, Cargo, ROB, Fuel Consumption, Power Consumption, Emissions)으로 정리한다.
+- 위 대응 표의 "(그룹 외)" 가운데 MEASURED_CARBON_DIOXIDE 는 Emissions 그룹에 대응한다. PERFORMANCE_REPORT, YEAR_PERFORMANCE_REPORT 는 그룹이 아니라 보고 단위다.
+- 2차 연차보고서(제출본)의 "7개 그룹" 표현은 고치지 않는다.
+
+## 표준 모델 1.2.0 (2026-11-30, 연구책임자 결정)
+
+- `PerformanceReport.ship_actual_deadweight_tonnage`(IMO0376 Ship actual deadweight tonnage)를 추가했다. 2차년도 개발서 표 14의 필수 항목(16번)인데 1.1.0에 대응 항목이 없었다. 이로써 2차년도 필수 항목 109개가 모두 대응한다.
+- IMO0376 은 FAL50 등록 정보에서 "실제 흘수에서의 배수량과 경하중량의 차"이고 Noon Data Report 에 속한다. 그래서 선박 제원이 아니라 운항 보고에 두었다. 제공자 코드북의 대응 키는 `deadweightCarried`.
+- 반영 범위: `openapi.yaml`, `data-model.md`, Java 구현(엔티티·응답·서비스·테스트), .NET 포털(모델·보고 상세 화면). Python·JavaScript 구현에는 반영하지 않았다(1.1.0 도 미반영 상태).
+- 남는 갭: MARPOL Annex VI 부록 IX(개정 초안 문서 MEPC/ES.2/2 기준)가 요구하는 재화중량톤수(DWT, 하기만재흘수 기준)는 IMO0376 이 아니라 IMO0394 Ship maximum deadweight 에 해당하며, 표준 모델과 2차년도 표 모두에 없다. 같은 부록의 총톤수·순톤수·인도 연도·기관 출력·EEDI·EEXI·빙해 등급도 표준 모델에 없다. CII 산출에는 IMO0394 가 필요하다. 추가 여부 결정 대기.
+
+## 표준 모델 1.3.0 (2026-11-30, 연구책임자 결정)
+
+- `Ship.ship_maximum_deadweight`(IMO0394 Ship maximum deadweight)를 추가했다. MARPOL Annex VI 부록 IX 의 재화중량톤수(DWT, 하기만재흘수 기준)에 대응하며 CII 참고값의 용량으로 쓴다. FAL50 등록 정보의 형식은 `n..14,3`.
+- 2차년도 표 13 에 없던 항목이라 부가(선택) 항목으로 둔다. 2차년도 필수 항목 수(109)는 바뀌지 않는다.
+- 근거 문서는 개정 초안(MEPC/ES.2/2)이다. 채택본과 대조하지 못했다.
+- CII 를 저장하는 항목은 넣지 않았다. 연간 집계의 CII 는 보정계수·등급 산정이 없는 참고값이다.
+- 부록 IX 의 나머지 선박 제원(총톤수, 순톤수, 인도 연도, 기관 출력, EEDI, EEXI, 빙해 등급)은 넣지 않았다. 연간 보고 때 한 번 내는 선박 고정 정보로 보고 범위 밖에 둔다.
+- 반영 범위: `openapi.yaml`, `data-model.md`, Java 구현(엔티티·응답·컨트롤러·테스트), .NET 포털 모델, 연간 집계(`verification/automation/services.py`). Python·JavaScript 구현에는 반영하지 않았다.
+

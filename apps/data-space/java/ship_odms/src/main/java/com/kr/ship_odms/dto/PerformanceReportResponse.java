@@ -40,6 +40,7 @@ public class PerformanceReportResponse {
     private Double courseOverGround;
     private Double shipTrueHeading;
     private String voyageLegRemarks;
+    private Double shipActualDeadweightTonnage;
 
     // 하위 데이터 리스트 추가
     private List<WeatherDetails> weatherDetails;

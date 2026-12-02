@@ -15,4 +15,5 @@ public class ShipResponse {
     private String mmsi;
     private String callSign;
     private String registryPort;
+    private Double shipMaximumDeadweight;
 }

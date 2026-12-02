@@ -39,3 +39,19 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+// 표준 모델 명세는 저장소의 shared/standard-model/openapi.yaml 이 단일 원본이다.
+// 빌드할 때 원본을 클래스패스의 openapi.yaml 로 넣어 API(/openapi.yaml, 명세 보기 화면)가 현행 판을 내려주게 한다.
+// 원본 위치는 -PopenapiSrc=<경로> 로 주거나(컨테이너 빌드), 저장소 안에서 빌드하면 상대 경로에서 찾는다.
+def openapiSrc = file(project.findProperty('openapiSrc') ?: "${projectDir}/../../../../shared/standard-model/openapi.yaml")
+if (openapiSrc.exists()) {
+	tasks.named('processResources') {
+		inputs.file(openapiSrc)
+		from(openapiSrc.parentFile) {
+			include openapiSrc.name
+			rename { 'openapi.yaml' }
+		}
+	}
+} else {
+	logger.warn("표준 모델 명세 원본을 찾지 못했다. 앱 안에는 사본을 두지 않으므로 /openapi.yaml 과 명세 보기 화면이 동작하지 않는다: ${openapiSrc}")
+}
